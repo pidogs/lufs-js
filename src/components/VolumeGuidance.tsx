@@ -81,30 +81,6 @@ const VolumeGuidance: React.FC<VolumeGuidanceProps> = ({ currentLufs, targetLufs
           </div>
         </div>
 
-       {/*  <div className="progress-bar">
-          <div className="progress-track">
-            <div className="target-marker"></div>
-            <div 
-              className="progress-fill"
-              style={{ width: `${getProgressBarWidth()}%` }}
-            ></div>
-          </div>
-          <div className="progress-labels">
-            <span>Too Quiet</span>
-            <span>Target</span>
-            <span>Too Loud</span>
-          </div>
-        </div> */}
-
-        {/* <div className="device-instructions">
-          <h4>How to adjust on your device:</h4>
-          <ul>
-            <li><strong>Kemper:</strong> Use the Master Volume or Output settings</li>
-            <li><strong>Axe-Fx:</strong> Adjust the Output Level in the I/O menu</li>
-            <li><strong>Ampero:</strong> Use the Master Volume control</li>
-            <li><strong>General:</strong> Adjust your audio interface input gain</li>
-          </ul>
-        </div> */}
       </div>
     </div>
   );

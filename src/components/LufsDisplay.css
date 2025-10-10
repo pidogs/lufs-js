@@ -107,6 +107,25 @@
   color: #64ffda;
 }
 
+.accuracy-note {
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 8px;
+  padding: 1rem;
+  margin-top: 1rem;
+  border-left: 3px solid #f59e0b;
+}
+
+.accuracy-note p {
+  margin: 0;
+  color: #e5e7eb;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.accuracy-note strong {
+  color: #f59e0b;
+}
+
 .lufs-info {
   background: rgba(255, 255, 255, 0.02);
   border-radius: 8px;

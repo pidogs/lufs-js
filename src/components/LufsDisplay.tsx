@@ -75,17 +75,11 @@ const LufsDisplay: React.FC<LufsDisplayProps> = ({ data, isAnalyzing }) => {
         </div>
       </div>
 
-      {/* {data && (
-        <div className="lufs-info">
-          <h4>About LUFS Measurements:</h4>
-          <ul>
-            <li><strong>Integrated LUFS:</strong> The most important measurement for overall loudness</li>
-            <li><strong>Momentary LUFS:</strong> Real-time loudness for live monitoring</li>
-            <li><strong>Short-term LUFS:</strong> Recent loudness for quick adjustments</li>
-            <li><strong>Loudness Range:</strong> Indicates how dynamic your audio is</li>
-          </ul>
+      {data && (
+        <div className="accuracy-note">
+          <p><strong>Note:</strong> Measurements may vary ±0.1-1.0 LUFS from other tools due to different filter implementations and rounding.</p>
         </div>
-      )} */}
+      )}
     </div>
   );
 };

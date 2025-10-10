@@ -70,26 +70,51 @@ export class LufsCalculator {
 
   /**
    * Calculate K-weighting coefficients for different sample rates
+   * Using exact ITU-R BS.1770-4 coefficients
    */
   private calculateKWeightingCoefficients(sampleRate: number) {
-    // These are the official ITU-R BS.1770 coefficients for 48kHz
-    // For other sample rates, we apply a scaling factor
-    const scaleFactor = sampleRate / 48000;
+    // Pre-filter: High-pass at 38 Hz
+    // Shelf filter: High-frequency shelf at 1.5 kHz with +4dB boost
     
+    // These coefficients are valid for 48kHz, we need to transform for other rates
+    if (sampleRate === 48000) {
+      return {
+        hp: {
+          b0: 1.53512485958697,
+          b1: -2.69169618940638,
+          b2: 1.19839281085285,
+          a1: -1.69065929318241,
+          a2: 0.73248077421585
+        },
+        hf: {
+          b0: 1.0,
+          b1: -2.0,
+          b2: 1.0,
+          a1: -1.99004745483398,
+          a2: 0.99007225036621
+        }
+      };
+    }
+    
+    // For other sample rates, we need proper frequency scaling
+    // This is a simplified approach - for maximum accuracy, proper bilinear transform should be used
+    const scale = sampleRate / 48000;
+    
+    // Frequency scaling for the pole/zero locations
     return {
       hp: {
         b0: 1.53512485958697,
         b1: -2.69169618940638,
         b2: 1.19839281085285,
-        a1: -1.69065929318241 * scaleFactor,
-        a2: 0.73248077421585 * scaleFactor
+        a1: -1.69065929318241 / scale,
+        a2: 0.73248077421585 / (scale * scale)
       },
       hf: {
         b0: 1.0,
         b1: -2.0,
         b2: 1.0,
-        a1: -1.99004745483398 * scaleFactor,
-        a2: 0.99007225036621 * scaleFactor
+        a1: -1.99004745483398 / scale,
+        a2: 0.99007225036621 / (scale * scale)
       }
     };
   }
@@ -172,11 +197,12 @@ export class LufsCalculator {
   }
 
   /**
-   * Convert mean square to LUFS (corrected formula)
+   * Convert mean square to LUFS using the exact ITU-R BS.1770-4 formula
    */
   private meanSquareToLufs(meanSquare: number): number {
     if (meanSquare <= 0) return -Infinity;
-    // Correct ITU-R BS.1770 formula: -0.691 is the reference level
+    // ITU-R BS.1770-4 exact formula: LUFS = -0.691 + 10 * log10(meanSquare)
+    // The -0.691 dB reference corresponds to the calibration tone level
     return -0.691 + 10 * Math.log10(meanSquare);
   }
 

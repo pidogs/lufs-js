@@ -205,6 +205,11 @@ const LufsAnalyzer: React.FC = () => {
         />
       </div>
 
+      <div className="privacy-banner">
+        <h4>🔒 Your Audio Stays Private</h4>
+        <p>All processing happens locally in your browser. No files are uploaded to any server - your tracks remain 100% secure on your machine.</p>
+      </div>
+
       {error && (
         <div className="error-message">
           {error}
