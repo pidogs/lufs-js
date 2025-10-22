@@ -13,7 +13,7 @@ function App() {
         <p className="footer-text">
           Made with 🍻 and <a href="https://vite.dev/" target="_blank">Vite</a> by Simone Fontana - sim.fontana@gmail.com
         </p>
-        <p className="footer-text">MIT License, feel free to contribute! <a href="https://github.com/simonefontana/lufs-js" target="_blank">here</a></p>
+        <p className="footer-text">MIT License, feel free to contribute! <a href="https://github.com/simfon/lufs-js" target="_blank">here</a></p>
       </footer>
     </div>
   )
